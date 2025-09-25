@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | FitLife</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">FitLife</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+  <main class="home-features">
+    <div class="hero-home">
+      <span class="hero-emoji">💪</span>
+      <h1>Your Personalized Fitness Dashboard</h1>
+      <p>Track your goals, plan your day, and stay motivated with FitLife!</p>
+    </div>
+    <ul class="features-list">
+      <li><a href="personalized-plan.html" class="feature-btn">Personalized Plans</a></li>
+      <li><a href="workout-type.html" class="feature-btn">Home & Gym Workouts</a></li>
+      <li><a href="diet-plan.html" class="feature-btn">Diet & Nutrition Tips</a></li>
+      <li><a href="progress-tracking.html" class="feature-btn">Progress Tracking</a></li>
+    </ul>
+    <section class="personalized-plan" id="personalized-plan-section" style="display:none;">
+      <h3>Add Your Activity</h3>
+      <form id="activity-form">
+        <input type="text" id="activity-name" placeholder="Activity (e.g., Push-ups)" required>
+        <input type="time" id="activity-time" required>
+        <input type="text" id="activity-note" placeholder="Note for the day" required>
+        <button type="submit">Add Activity</button>
+      </form>
+      <h4>Today's Activities</h4>
+      <ul id="activity-list"></ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html> 

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home & Gym Workouts | FitLife</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">FitLife</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+  <main class="workout-type-main">
+    <div class="hero-home">
+      <span class="hero-emoji">🏋️‍♂️</span>
+      <h1>Home & Gym Workouts</h1>
+      <p>Choose your goal to get started:</p>
+      <div class="goal-select">
+        <button class="goal-btn" id="gain-btn">Gain Weight</button>
+        <button class="goal-btn" id="loss-btn">Lose Weight</button>
+      </div>
+    </div>
+    <div id="workout-sections" style="display:none;">
+      <h2 id="goal-title"></h2>
+      <section class="workout-section">
+        <h3>Home Workouts</h3>
+        <div class="exercise-list">
+          <div class="exercise-card">
+            <img src="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&w=300" alt="Push-ups">
+            <h4>Push-ups</h4>
+            <p>Standard push-ups to build upper body strength.</p>
+            <p><strong>Duration:</strong> 30 seconds</p>
+            <video width="220" controls poster="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&w=300">
+              <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <button class="workout-complete-btn" onclick="markWorkoutComplete('Push-ups','Home')">Mark as Complete</button>
+          </div>
+          <div class="exercise-card">
+            <img src="https://images.pexels.com/photos/416778/pexels-photo-416778.jpeg?auto=compress&w=300" alt="Bodyweight Squats">
+            <h4>Bodyweight Squats</h4>
+            <p>Great for legs and glutes. Keep your back straight.</p>
+            <p><strong>Duration:</strong> 40 seconds</p>
+            <video width="220" controls poster="https://images.pexels.com/photos/416778/pexels-photo-416778.jpeg?auto=compress&w=300">
+              <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <button class="workout-complete-btn" onclick="markWorkoutComplete('Bodyweight Squats','Home')">Mark as Complete</button>
+          </div>
+        </div>
+      </section>
+      <section class="workout-section">
+        <h3>Gym Workouts</h3>
+        <div class="exercise-list">
+          <div class="exercise-card">
+            <img src="https://images.pexels.com/photos/2261482/pexels-photo-2261482.jpeg?auto=compress&w=300" alt="Bench Press">
+            <h4>Bench Press</h4>
+            <p>Classic chest exercise. Use a spotter for safety.</p>
+            <p><strong>Duration:</strong> 8-12 reps</p>
+            <iframe width="220" height="124" src="https://www.youtube.com/embed/gRVjAtPip0Y" title="Bench Press" frameborder="0" allowfullscreen></iframe>
+            <button class="workout-complete-btn" onclick="markWorkoutComplete('Bench Press','Gym')">Mark as Complete</button>
+          </div>
+          <div class="exercise-card">
+            <img src="https://images.pexels.com/photos/1552106/pexels-photo-1552106.jpeg?auto=compress&w=300" alt="Lat Pulldown">
+            <h4>Lat Pulldown</h4>
+            <p>Targets your back and biceps. Pull bar to chest.</p>
+            <p><strong>Duration:</strong> 10-15 reps</p>
+            <iframe width="220" height="124" src="https://www.youtube.com/embed/CAwf7n6Luuc" title="Lat Pulldown" frameborder="0" allowfullscreen></iframe>
+            <button class="workout-complete-btn" onclick="markWorkoutComplete('Lat Pulldown','Gym')">Mark as Complete</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    // JS for goal selection and showing workouts
+    const gainBtn = document.getElementById('gain-btn');
+    const lossBtn = document.getElementById('loss-btn');
+    const workoutSections = document.getElementById('workout-sections');
+    const goalTitle = document.getElementById('goal-title');
+    gainBtn.addEventListener('click', () => {
+      workoutSections.style.display = 'block';
+      goalTitle.textContent = 'Workouts for Weight Gain';
+      workoutSections.scrollIntoView({behavior:'smooth'});
+      setTimeout(updateWorkoutButtons, 100); // update buttons after showing
+    });
+    lossBtn.addEventListener('click', () => {
+      workoutSections.style.display = 'block';
+      goalTitle.textContent = 'Workouts for Weight Loss';
+      workoutSections.scrollIntoView({behavior:'smooth'});
+      setTimeout(updateWorkoutButtons, 100); // update buttons after showing
+    });
+    // Workout completion logic
+    function getToday() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10);
+    }
+    function getCompletedWorkouts() {
+      return JSON.parse(localStorage.getItem('completedWorkouts') || '[]');
+    }
+    function saveCompletedWorkouts(arr) {
+      localStorage.setItem('completedWorkouts', JSON.stringify(arr));
+    }
+    function markWorkoutComplete(name, type) {
+      let completed = getCompletedWorkouts();
+      if (!completed.some(w => w.name === name && w.type === type && w.date === getToday())) {
+        completed.push({ name, type, date: getToday() });
+        saveCompletedWorkouts(completed);
+      }
+      updateWorkoutButtons();
+    }
+    function updateWorkoutButtons() {
+      const completed = getCompletedWorkouts().filter(w => w.date === getToday());
+      document.querySelectorAll('.workout-complete-btn').forEach(btn => {
+        const name = btn.parentElement.querySelector('h4').textContent;
+        const type = btn.closest('.workout-section').querySelector('h3').textContent.includes('Home') ? 'Home' : 'Gym';
+        const isDone = completed.some(w => w.name === name && w.type === type);
+        btn.textContent = isDone ? 'Completed' : 'Mark as Complete';
+        btn.disabled = isDone;
+      });
+    }
+    // Ensure buttons are updated on page load
+    document.addEventListener('DOMContentLoaded', updateWorkoutButtons);
+    // Also update after a short delay in case of dynamic content
+    setTimeout(updateWorkoutButtons, 300);
+  </script>
+</body>
+</html> 

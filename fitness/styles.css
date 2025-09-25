@@ -1,0 +1,397 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(120deg, #f7fafd 60%, #e0f7fa 100%);
+  color: #222;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e90ff;
+  padding: 1rem 2rem;
+}
+nav .logo {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+nav ul li a:hover {
+  color: #aeea00;
+}
+.hero {
+  text-align: center;
+  padding: 5rem 1rem 3rem 1rem;
+  background: linear-gradient(135deg, #1e90ff 0%, #00c9a7 100%);
+  color: #fff;
+}
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+.cta-btn {
+  background: #aeea00;
+  color: #222;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.cta-btn:hover {
+  background: #fff;
+  color: #1e90ff;
+}
+.features-list {
+  list-style: none;
+  padding: 2rem 1.5rem 2rem 1.5rem;
+  margin: 2rem auto 2.5rem auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(30,144,255,0.07);
+  max-width: 420px;
+  font-size: 1.15rem;
+}
+.features-list li {
+  font-size: 1.15rem;
+  color: #1e90ff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.features-list li::before {
+  content: '';
+}
+.feature-btn .checkmark {
+  color: #00c853;
+  font-size: 1.3rem;
+  margin-right: 0.5rem;
+  font-weight: bold;
+}
+.feature-btn {
+  background: none;
+  border: none;
+  color: #1e90ff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0;
+  transition: color 0.2s;
+}
+.feature-btn.selected, .feature-btn:focus {
+  color: #00c9a7;
+  font-weight: 700;
+  background: linear-gradient(90deg, #1e90ff 40%, #00c9a7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  outline: none;
+}
+.feature-btn:hover {
+  color: #00c9a7;
+  text-decoration: underline;
+}
+
+.personalized-plan {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(30,144,255,0.07);
+  max-width: 520px;
+  margin: 2.5rem auto 2rem auto;
+  padding: 2rem 1.5rem 2rem 1.5rem;
+}
+.personalized-plan h3 {
+  margin-top: 0;
+  color: #1e90ff;
+  font-size: 1.3rem;
+}
+#activity-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+}
+#activity-form input[type="text"],
+#activity-form input[type="time"] {
+  padding: 0.5rem 1rem;
+  border: 1px solid #b2ebf2;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+#activity-form input:focus {
+  border: 1.5px solid #1e90ff;
+}
+#activity-form button {
+  background: #1e90ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(30,144,255,0.08);
+}
+#activity-form button:hover {
+  background: #00c9a7;
+  color: #fff;
+}
+#activity-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#activity-list li {
+  background: #f7fafd;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 1px 6px rgba(30,144,255,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 1.05rem;
+  position: relative;
+}
+#activity-list li strong {
+  color: #1e90ff;
+}
+#activity-list li em {
+  color: #00c9a7;
+  font-style: normal;
+  font-weight: 600;
+}
+#activity-list li .delete-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #ff5252;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#activity-list li .delete-btn:hover {
+  background: #d32f2f;
+}
+.complete-btn {
+  background: #00c853;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  transition: background 0.2s;
+}
+.complete-btn:hover:not(:disabled) {
+  background: #009624;
+}
+.complete-btn:disabled {
+  background: #bdbdbd;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+.hero-home {
+  background: linear-gradient(135deg, #1e90ff 60%, #00c9a7 100%);
+  color: #fff;
+  text-align: center;
+  padding: 2.5rem 1rem 2rem 1rem;
+  border-radius: 18px;
+  margin: 2rem auto 2rem auto;
+  max-width: 600px;
+  box-shadow: 0 4px 24px rgba(30,144,255,0.08);
+}
+.hero-home h1 {
+  font-size: 2.2rem;
+  margin: 0.5rem 0 0.5rem 0;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.hero-home p {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem 0;
+  color: #e0f7fa;
+}
+.hero-emoji {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+#personalized-plan-section {
+  transition: all 0.4s cubic-bezier(.4,2,.6,1);
+}
+
+.goal-select {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin: 2rem 0 1.5rem 0;
+}
+.goal-btn {
+  background: linear-gradient(90deg, #1e90ff 60%, #00c9a7 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.8rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(30,144,255,0.10);
+  transition: background 0.2s, transform 0.2s;
+}
+.goal-btn:hover {
+  background: linear-gradient(90deg, #00c9a7 60%, #1e90ff 100%);
+  transform: translateY(-2px) scale(1.04);
+}
+.workout-section {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(30,144,255,0.07);
+  max-width: 900px;
+  margin: 2.5rem auto 2rem auto;
+  padding: 2rem 1.5rem 2rem 1.5rem;
+}
+.exercise-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+.exercise-card {
+  background: #f7fafd;
+  border-radius: 12px;
+  box-shadow: 0 1px 8px rgba(30,144,255,0.05);
+  padding: 1.2rem 1rem 1.5rem 1rem;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: center;
+}
+.exercise-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+.exercise-card h4 {
+  margin: 0.3rem 0 0.2rem 0;
+  color: #1e90ff;
+  font-size: 1.15rem;
+}
+.exercise-card p {
+  margin: 0.2rem 0;
+  font-size: 1rem;
+}
+.exercise-card video, .exercise-card iframe {
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 220px;
+  background: #000;
+}
+@media (max-width: 900px) {
+  .exercise-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .workout-section {
+    padding: 1.2rem 0.5rem 1.2rem 0.5rem;
+    max-width: 98vw;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+  nav ul {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+  .hero {
+    padding: 3rem 0.5rem 2rem 0.5rem;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero-home {
+    padding: 1.5rem 0.5rem 1.2rem 0.5rem;
+    max-width: 98vw;
+  }
+  .features-list {
+    padding: 1.2rem 0.5rem 1.2rem 0.5rem;
+    max-width: 98vw;
+  }
+  .personalized-plan {
+    padding: 1.2rem 0.5rem 1.2rem 0.5rem;
+    max-width: 98vw;
+  }
+} 
+
+.workout-complete-btn {
+  background: #00c853;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.7rem;
+  transition: background 0.2s;
+}
+.workout-complete-btn:hover:not(:disabled) {
+  background: #009624;
+}
+.workout-complete-btn:disabled {
+  background: #bdbdbd;
+  color: #fff;
+  cursor: not-allowed;
+} 

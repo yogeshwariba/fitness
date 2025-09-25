@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diet & Nutrition Plan | FitLife</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">FitLife</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+  <main class="diet-main">
+    <div class="hero-home">
+      <span class="hero-emoji">🥗</span>
+      <h1>Diet & Nutrition Plan</h1>
+      <p>Get a personalized meal plan for your fitness goal!</p>
+    </div>
+    <div class="diet-step" id="step1">
+      <h3>What is your goal?</h3>
+      <button class="goal-btn" onclick="selectGoal('loss')">Weight Loss</button>
+      <button class="goal-btn" onclick="selectGoal('gain')">Weight Gain</button>
+    </div>
+    <div class="diet-step" id="step2" style="display:none;">
+      <h3>What is your food preference?</h3>
+      <button class="goal-btn" onclick="selectType('veg')">Vegetarian</button>
+      <button class="goal-btn" onclick="selectType('nonveg')">Non-Vegetarian</button>
+      <button class="goal-btn" onclick="selectType('both')">Both</button>
+    </div>
+    <div class="diet-step" id="step3" style="display:none;">
+      <h3>Your Weekly Meal Plan</h3>
+      <div id="meal-plan"></div>
+      <h4>Add Your Own Recipe</h4>
+      <form id="add-recipe-form">
+        <input type="text" id="recipe-name" placeholder="Recipe Name" required>
+        <input type="url" id="recipe-photo" placeholder="Photo URL" required>
+        <textarea id="recipe-instructions" placeholder="Instructions" required></textarea>
+        <button type="submit">Add Recipe</button>
+      </form>
+    </div>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    // Diet plan logic
+    let userGoal = '';
+    let userType = '';
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+    const mealPlanDiv = document.getElementById('meal-plan');
+    const addRecipeForm = document.getElementById('add-recipe-form');
+
+    // Placeholder recipes
+    const recipes = {
+      loss: {
+        veg: [
+          { name: 'Oats Porridge', photo: 'https://images.pexels.com/photos/461382/pexels-photo-461382.jpeg?auto=compress&w=300', instructions: 'Cook oats with skim milk. Add fruits and nuts.' },
+          { name: 'Grilled Veg Salad', photo: 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&w=300', instructions: 'Grill mixed veggies. Toss with olive oil and lemon.' }
+        ],
+        nonveg: [
+          { name: 'Egg White Omelette', photo: 'https://images.pexels.com/photos/461382/pexels-photo-461382.jpeg?auto=compress&w=300', instructions: 'Whisk egg whites, cook with veggies.' },
+          { name: 'Grilled Chicken Salad', photo: 'https://images.pexels.com/photos/461382/pexels-photo-461382.jpeg?auto=compress&w=300', instructions: 'Grill chicken breast, serve with greens.' }
+        ]
+      },
+      gain: {
+        veg: [
+          { name: 'Paneer Paratha', photo: 'https://images.pexels.com/photos/461382/pexels-photo-461382.jpeg?auto=compress&w=300', instructions: 'Stuff whole wheat paratha with paneer.' },
+          { name: 'Banana Peanut Shake', photo: 'https://images.pexels.com/photos/461382/pexels-photo-461382.jpeg?auto=compress&w=300', instructions: 'Blend banana, peanut butter, and milk.' }
+        ],
+        nonveg: [
+          { name: 'Chicken Curry & Rice', photo: 'https://images.pexels.com/photos/461382/pexels-photo-461382.jpeg?auto=compress&w=300', instructions: 'Cook chicken curry, serve with rice.' },
+          { name: 'Fish Fry', photo: 'https://images.pexels.com/photos/461382/pexels-photo-461382.jpeg?auto=compress&w=300', instructions: 'Marinate fish, shallow fry.' }
+        ]
+      }
+    };
+    let userRecipes = [];
+
+    function selectGoal(goal) {
+      userGoal = goal;
+      step1.style.display = 'none';
+      step2.style.display = 'block';
+    }
+    function selectType(type) {
+      userType = type;
+      step2.style.display = 'none';
+      step3.style.display = 'block';
+      renderMealPlan();
+    }
+    function renderMealPlan() {
+      let plan = [];
+      if (userType === 'veg') {
+        plan = recipes[userGoal].veg;
+      } else if (userType === 'nonveg') {
+        plan = recipes[userGoal].nonveg;
+      } else {
+        plan = [...recipes[userGoal].veg, ...recipes[userGoal].nonveg];
+      }
+      plan = plan.concat(userRecipes);
+      let html = '<div class="meal-list">';
+      for (let i = 0; i < 7; i++) {
+        const rec = plan[i % plan.length];
+        html += `<div class="meal-card">
+          <img src="${rec.photo}" alt="${rec.name}">
+          <h5>Day ${i+1}: ${rec.name}</h5>
+          <p>${rec.instructions}</p>
+        </div>`;
+      }
+      html += '</div>';
+      mealPlanDiv.innerHTML = html;
+    }
+    addRecipeForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('recipe-name').value.trim();
+      const photo = document.getElementById('recipe-photo').value.trim();
+      const instructions = document.getElementById('recipe-instructions').value.trim();
+      if (!name || !photo || !instructions) return;
+      userRecipes.push({ name, photo, instructions });
+      renderMealPlan();
+      addRecipeForm.reset();
+    });
+  </script>
+</body>
+</html> 

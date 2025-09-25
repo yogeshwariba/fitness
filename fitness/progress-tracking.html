@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Tracking | FitLife</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">FitLife</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+  <main class="progress-main">
+    <div class="hero-home">
+      <span class="hero-emoji">📈</span>
+      <h1>Progress Tracking</h1>
+      <p>Track your daily meals, workouts, and activities!</p>
+    </div>
+    <section class="progress-section">
+      <h3>Today's Log</h3>
+      <form id="progress-form">
+        <input type="text" id="meal-input" placeholder="What did you eat? (e.g., Oats, Chicken Salad)" required>
+        <input type="text" id="workout-input" placeholder="Workout done (e.g., Push-ups, Bench Press)" required>
+        <input type="text" id="activity-input" placeholder="Activity completed (e.g., Meditation, Walk)" required>
+        <button type="submit">Add to Log</button>
+      </form>
+      <h4>Your Daily Summary</h4>
+      <ul id="progress-log"></ul>
+      <h4>Completed Activities</h4>
+      <ul id="completed-activities-log"></ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    // Progress tracking logic
+    const progressForm = document.getElementById('progress-form');
+    const progressLog = document.getElementById('progress-log');
+    let logs = JSON.parse(localStorage.getItem('progressLogs') || '[]');
+    function renderLogs() {
+      progressLog.innerHTML = '';
+      if (logs.length === 0) {
+        progressLog.innerHTML = '<li>No entries yet. Add your meals, workouts, and activities!</li>';
+        return;
+      }
+      logs.slice().reverse().forEach(log => {
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>Date:</strong> ${log.date}<br>
+          <strong>Meal:</strong> ${log.meal}<br>
+          <strong>Workout:</strong> ${log.workout}<br>
+          <strong>Activity:</strong> ${log.activity}`;
+        progressLog.appendChild(li);
+      });
+    }
+    // Show completed activities from Personalized Plans
+    function renderCompletedActivities() {
+      const completedList = document.getElementById('completed-activities-log');
+      const completed = JSON.parse(localStorage.getItem('completedActivities') || '[]').filter(a => a.date === new Date().toISOString().slice(0, 10));
+      completedList.innerHTML = '';
+      if (completed.length === 0) {
+        completedList.innerHTML = '<li>No activities completed yet today.</li>';
+        return;
+      }
+      completed.forEach(act => {
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${act.name}</strong> at <em>${act.time}</em> - ${act.note}`;
+        completedList.appendChild(li);
+      });
+    }
+    progressForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const meal = document.getElementById('meal-input').value.trim();
+      const workout = document.getElementById('workout-input').value.trim();
+      const activity = document.getElementById('activity-input').value.trim();
+      const date = new Date().toLocaleDateString();
+      if (!meal || !workout || !activity) return;
+      logs.push({ date, meal, workout, activity });
+      localStorage.setItem('progressLogs', JSON.stringify(logs));
+      renderLogs();
+      progressForm.reset();
+    });
+    renderLogs();
+    renderCompletedActivities();
+  </script>
+</body>
+</html> 
